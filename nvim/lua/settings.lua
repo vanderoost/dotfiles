@@ -90,8 +90,16 @@ vim.api.nvim_create_autocmd('FileType', {
   end,
 })
 
+-- Don't continue comments with o/O (Enter in insert mode still does).
+-- Needs an autocmd because filetype plugins reset formatoptions.
+vim.api.nvim_create_autocmd('FileType', {
+  callback = function() vim.opt_local.formatoptions:remove 'o' end,
+})
+
 -- Treat .h files as C instead of C++
 vim.g.c_syntax_for_h = 1
+-- Don't flag {} inside () as an error; C99 compound literals like (float[]){1, 2} are valid
+vim.g.c_no_curly_error = 1
 
 -- [[ LSP ]]
 -- Each server is configured in `lsp/<name>.lua` and turned on here.
