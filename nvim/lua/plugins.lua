@@ -30,7 +30,7 @@ vim.api.nvim_create_autocmd('FileType', {
   desc = 'Use treesitter highlighting for the installed parsers',
   group = vim.api.nvim_create_augroup('user-ts-start', { clear = true }),
   pattern = vim.iter(ts_langs):map(vim.treesitter.language.get_filetypes):flatten()
-  :totable(),
+      :totable(),
   callback = function() vim.treesitter.start() end,
 })
 
@@ -42,9 +42,11 @@ require('tokyonight').setup {
 }
 vim.cmd.colorscheme 'tokyonight'
 
+require('gitsigns').setup()
+
 -- Minimal file explorer. See `:help oil`
 require('oil').setup({
-  delete_to_trash = false,
+  delete_to_trash = true,
   skip_confirm_for_simple_edits = true,
   constrain_cursor = "editable",
 })

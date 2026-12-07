@@ -54,7 +54,8 @@ vim.api.nvim_create_autocmd('OptionSet', {
 })
 
 -- With cmdheight=0 there's no "recording @q" message, so show it in the statusline
-vim.o.statusline = "%{reg_recording() != '' ? 'recording @' .. reg_recording() .. ' ' : ''}"
+vim.o.statusline =
+    "%{reg_recording() != '' ? 'recording @' .. reg_recording() .. ' ' : ''}"
     .. vim.api.nvim_get_option_info2('statusline', {}).default
 vim.api.nvim_create_autocmd({ 'RecordingEnter', 'RecordingLeave' }, {
   group = vim.api.nvim_create_augroup('user-recording-status', { clear = true }),
