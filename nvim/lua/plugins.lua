@@ -42,3 +42,9 @@ vim.keymap.set('n', '<leader>sm', function()
     man_cmd = { 'sh', '-c', [[s=123; manpath -q | tr : '\n' | while read -r d; do ls -f "$d"/man[$s] 2>/dev/null; done | sed -n "s/\.\([$s]\)\$/(\1) - /p" | sort -u]] },
   }
 end, { desc = '[S]earch [M]an pages' } )
+
+-- Gitsigns
+vim.keymap.set('n', '<leader>gq', '<cmd>Gitsigns setqflist<CR>', {
+  desc = 'Add hunks in the current buffer to the quickfix list' })
+vim.keymap.set('n', '<leader>gQ', '<cmd>Gitsigns setqflist all<CR>', {
+  desc = 'Add all hunks to the quickfix list' })
