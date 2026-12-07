@@ -25,7 +25,7 @@ require('nvim-treesitter').install { 'make', 'bash' }
 require('tokyonight').setup({
   style = 'night',
   transparent = true,
-  styles = { floats = 'transparent', sidebars = 'transparent' },
+  styles = { floats = 'transparent' },
 })
 vim.cmd.colorscheme 'tokyonight'
 
@@ -44,7 +44,20 @@ vim.keymap.set('n', '<leader>sm', function()
 end, { desc = '[S]earch [M]an pages' } )
 
 -- Gitsigns
-vim.keymap.set('n', '<leader>gq', '<cmd>Gitsigns setqflist<CR>', {
-  desc = 'Add hunks in the current buffer to the quickfix list' })
-vim.keymap.set('n', '<leader>gQ', '<cmd>Gitsigns setqflist all<CR>', {
-  desc = 'Add all hunks to the quickfix list' })
+require('gitsigns').setup({
+  on_attach = function(bufnr)
+    local gitsigns = require('gitsigns')
+    local function map(mode, l, r, desc)
+      vim.keymap.set(mode, l, r, { buffer = bufnr, desc = desc })
+    end
+
+    map('n', '<leader>gq', gitsigns.setqflist,
+      'Add hunks in the current buffer to the quickfix list')
+    map('n', '<leader>gQ', function() gitsigns.setqflist('all') end,
+      'Add all hunks to the quickfix list')
+    map('n', '<leader>gh', gitsigns.preview_hunk,
+      'Preview hunk of the current line')
+    map('n', '<leader>gb', gitsigns.blame_line,
+      'Git blame current line')
+  end
+})
