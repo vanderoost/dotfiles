@@ -53,20 +53,19 @@ end, { desc = '[S]earch [M]an pages' })
 local gitsigns = require('gitsigns')
 gitsigns.setup({
   on_attach = function(bufnr)
-    local function map(mode, l, r, desc)
-      vim.keymap.set(mode, l, r, { buffer = bufnr, desc = desc })
+    local function nmap(l, r, desc)
+      vim.keymap.set('n', l, r, { buffer = bufnr, desc = desc })
     end
 
-    map(
-      'n',
+    nmap(
       '<leader>gq',
       gitsigns.setqflist,
       'Add hunks in the current buffer to the quickfix list'
     )
-    map('n', '<leader>gQ', function()
+    nmap('<leader>gQ', function()
       gitsigns.setqflist('all')
     end, 'Add all hunks to the quickfix list')
-    map('n', '<leader>gh', gitsigns.preview_hunk, 'Preview hunk of the current line')
-    map('n', '<leader>gb', gitsigns.blame_line, 'Git blame current line')
+    nmap('<leader>gh', gitsigns.preview_hunk, 'Preview hunk of the current line')
+    nmap('<leader>gb', gitsigns.blame_line, 'Git blame current line')
   end,
 })

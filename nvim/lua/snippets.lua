@@ -3,7 +3,7 @@ local snippets = {
     ['for'] = 'for (size_t $1 = 0; $1 < $2; ++$1) {\n\t$0\n}',
     ['guard'] = function()
       local stem = vim.fn.expand('%:t:r'):gsub('[^%w]', '_'):upper()
-      return ('#ifndef _%s_H\n#define _%s_H\n\n$0\n\n#endif // _%s_H'):format(
+      return ('#ifndef %s_H\n#define %s_H\n\n$0\n\n#endif // %s_H'):format(
         stem,
         stem,
         stem

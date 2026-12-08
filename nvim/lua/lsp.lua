@@ -17,12 +17,13 @@ vim.api.nvim_create_autocmd('LspAttach', {
       vim.lsp.completion.enable(true, client.id, ev.buf, { autotrigger = true })
     end
 
-    -- Auto-format ("lint") on save
+    -- Format on save
     if client:supports_method('textDocument/formatting') then
       vim.api.nvim_create_autocmd('BufWritePre', {
+        group = vim.api.nvim_create_augroup('my.lsp.format.' .. ev.buf, {}),
         buffer = ev.buf,
         callback = function()
-          vim.lsp.buf.format({ bufnr = ev.buf, id = client.id })
+          vim.lsp.buf.format({ bufnr = ev.buf })
         end,
       })
     end

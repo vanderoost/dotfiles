@@ -6,7 +6,10 @@ return {
     Lua = {
       runtime = { version = 'LuaJIT' },
       workspace = { library = { vim.env.VIMRUNTIME } },
-      format = { enable = false }, -- Outsource this to stylua
     },
   },
+  -- Outsource formatting to stylua
+  on_init = function(client)
+    client.server_capabilities.documentFormattingProvider = false
+  end,
 }

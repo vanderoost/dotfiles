@@ -8,7 +8,7 @@ vim.keymap.set('n', 'N', 'Nzz', { desc = 'Centered cursor while jumping prev' })
 
 vim.keymap.set('n', 'J', 'mzJ`z', { desc = 'Keep cursor location while joining lines' })
 
-vim.keymap.set('n', 'c*', '*Ncgn', { desc = 'Change all occurences of a word' })
+vim.keymap.set('n', 'c*', '*Ncgn', { desc = 'Change all occurrences of a word' })
 
 vim.keymap.set('v', 'J', ":m '>+1<CR>gv=gv", { desc = 'Move selected lines down' })
 vim.keymap.set('v', 'K', ":m '<-2<CR>gv=gv", { desc = 'Move selected lines up' })
