@@ -16,7 +16,7 @@ require('oil').setup({
 vim.keymap.set('n', '-', '<cmd>Oil<CR>', { desc = 'Open parent directory' })
 
 -- Treesitter
-require('nvim-treesitter').install({ 'make', 'bash' })
+require('nvim-treesitter').install({ 'make', 'bash', 'python' })
 vim.api.nvim_create_autocmd('FileType', {
   callback = function()
     pcall(vim.treesitter.start)
