@@ -14,6 +14,9 @@ vim.o.smoothscroll = true -- Scroll wrapped lines line by line
 vim.o.splitright = true
 vim.o.splitbelow = true
 
+vim.o.ignorecase = true
+vim.o.smartcase = true
+
 vim.o.undofile = true
 vim.o.clipboard = 'unnamedplus' -- Use the system clipboard for yanking / pasting
 
