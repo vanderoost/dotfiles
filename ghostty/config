@@ -4,13 +4,12 @@
 background = 12131c
 background-blur = 48
 background-opacity = 0.85
-theme = light:TokyoNight Day,dark:TokyoNight Night
-window-colorspace = display-p3
-
 font-thicken = true
 macos-titlebar-style = hidden
 mouse-hide-while-typing = true
 mouse-scroll-multiplier = 1
+theme = light:TokyoNight Day,dark:TokyoNight Night
+window-colorspace = display-p3
 window-padding-balance = true
 
 # Fancy cursor warp stuff deluxe
